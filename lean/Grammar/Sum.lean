@@ -14,4 +14,10 @@ def inl {α : Type} {A B : Grammar α} : A ⊢ (A ⊕ B) :=
 def inr {α : Type} {A B : Grammar α} : B ⊢ (A ⊕ B) :=
   fun _ p => Sum.inr p
 
+def sumElim {α : Type} {A B C : Grammar α}
+    (f : A ⊢ C)
+    (g : B ⊢ C) :
+    (A ⊕ B) ⊢ C :=
+    fun w => Sum.elim (f w) (g w)
+
 end Grammar
